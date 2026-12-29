@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f3ed">
+<meta name="theme-color" content="#e9eee5">
+<meta name="description" content="Calculadora offline para comparar metas em cripto com rendimento de RDB.">
+<meta name="application-name" content="DeFi Station Sows Calc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <title>DeFi Station • Sows Calc</title>
 <style>
 :root{color-scheme:light;--ink:#20251f;--muted:#687067;--paper:#f6f3ed;--card:#fffefa;--line:#deded3;--green:#246b4b;--red:#a8463d;--gold:#a66c22;--shadow:0 12px 35px #26301b12}
@@ -37,6 +43,7 @@ footer{border-top:1px solid var(--line);padding:20px max(20px,calc((100% - 1080p
  <div class="eyebrow">DeFi Station · Sows Calc</div>
  <h1>Rendimento sem<br>autoengano.</h1>
  <p>Compare metas de lucro em cripto com o rendimento de renda fixa. Faça as contas, teste cenários e lembre que retorno potencial não é retorno garantido.</p>
+ <button id="installApp" type="button" hidden style="margin-top:16px;padding:10px 15px;border:1px solid #246b4b;border-radius:999px;background:#246b4b;color:white;font:inherit;font-weight:700;cursor:pointer">Instalar aplicativo</button>
 </header>
 <main>
 <nav aria-label="Seções"><a href="#meta">Meta de lucro</a><a href="#comparador">Cripto × RDB</a><a href="#risco">Risco da operação</a></nav>
@@ -139,6 +146,25 @@ function updateRisk(){
 }
 document.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{updateTarget();updateCompare();updateRisk();}));
 updateTarget();updateCompare();updateRisk();
+
+// Registra o cache offline e oferece instalação quando o navegador permitir.
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => {
+  navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Falha ao ativar modo offline:", error));
+ });
+}
+let installPrompt = null;
+const installButton = document.getElementById("installApp");
+window.addEventListener("beforeinstallprompt", event => {
+ event.preventDefault(); installPrompt = event; installButton.hidden = false;
+});
+installButton.addEventListener("click", async () => {
+ if (!installPrompt) return;
+ installPrompt.prompt();
+ await installPrompt.userChoice;
+ installPrompt = null; installButton.hidden = true;
+});
+window.addEventListener("appinstalled", () => { installPrompt = null; installButton.hidden = true; });
 </script>
 </body>
 </html>
