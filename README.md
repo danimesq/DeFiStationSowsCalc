@@ -4,7 +4,9 @@ Calculadora HTML autocontida para comparar metas de valorização em criptoativo
 
 ## Uso
 
-Abra `index.html` diretamente no navegador. Não há dependências, build, backend, API ou conexão externa. Os cálculos acontecem localmente no navegador.
+Abra `index.html` diretamente no navegador para usar a calculadora. Para instalar como PWA e usar offline, publique o repositório pelo GitHub Pages e abra o site uma primeira vez com conexão. O navegador poderá oferecer **Instalar aplicativo** (ou a opção equivalente no menu do navegador). Depois que o app shell for armazenado, a calculadora abre sem conexão.
+
+Não há dependências, build, backend ou API. Os cálculos acontecem localmente no navegador.
 
 ## Recursos
 
@@ -13,6 +15,8 @@ Abra `index.html` diretamente no navegador. Não há dependências, build, backe
 - Compara uma meta de múltiplos do rendimento diário observado no RDB com uma valorização hipotética de cripto.
 - Simula cenários de alta, queda e recuperação após uma perda.
 - Layout responsivo para celular e desktop.
+- PWA instalável, com manifesto, ícone e service worker.
+- Cache local do app shell para reabertura offline após a primeira visita online.
 
 ## Premissas e limites
 
@@ -22,9 +26,13 @@ Abra `index.html` diretamente no navegador. Não há dependências, build, backe
 - A calculadora não busca preços de criptoativos e não prevê movimentos do mercado.
 - Resultados são estimativas educativas, não recomendações de investimento.
 
+## Offline e atualizações
+
+O service worker mantém em cache a página, o manifesto e o ícone. O cache é atualizado por versão (`CACHE_NAME` em `sw.js`); ao publicar uma atualização, incremente o sufixo da versão para descartar o cache antigo. O primeiro carregamento precisa de internet para instalar o cache.
+
 ## Privacidade
 
-Todos os cálculos são locais. Nenhum dado é transmitido ou armazenado em servidor.
+Todos os cálculos são locais. Nenhum dado é transmitido ou armazenado em servidor. O cache guarda apenas os arquivos estáticos do aplicativo, não os valores digitados.
 
 ## Licença
 
