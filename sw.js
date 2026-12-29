@@ -1,8 +1,8 @@
 "use strict";
 
-// Cache versionado do app shell. Atualize o sufixo ao publicar mudanças.
-const CACHE_NAME = "defi-station-sows-calc-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg"];
+// Cache versionado do app shell. A versão muda para substituir o cache antigo.
+const CACHE_NAME = "defi-station-sows-calc-v2";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
@@ -17,7 +17,7 @@ self.addEventListener("activate", event => {
   })());
 });
 
-// App shell cache-first: após a primeira visita online, abre sem conexão.
+// Cache-first para arquivos locais; recursos externos não são interceptados.
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
@@ -28,7 +28,7 @@ self.addEventListener("fetch", event => {
     if (cached) return cached;
     try {
       const response = await fetch(request);
-      if (response.ok) cache.put(request, response.clone());
+      if (response.ok) await cache.put(request, response.clone());
       return response;
     } catch (error) {
       if (request.mode === "navigate") return (await cache.match("./index.html")) || Response.error();
