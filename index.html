@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f3ed">
+<title>DeFi Station • Sows Calc</title>
+<style>
+:root{color-scheme:light;--ink:#20251f;--muted:#687067;--paper:#f6f3ed;--card:#fffefa;--line:#deded3;--green:#246b4b;--red:#a8463d;--gold:#a66c22;--shadow:0 12px 35px #26301b12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:34px max(20px,calc((100% - 1080px)/2)) 28px;background:#e9eee5;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--green);font-weight:800}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.02;letter-spacing:-.055em;margin:.35rem 0 .6rem}header p{max-width:650px;color:#4f594f;margin:0}
+main{max-width:1080px;margin:28px auto;padding:0 18px 60px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+nav a{color:var(--green);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;font-size:.88rem;font-weight:650}
+section{scroll-margin-top:16px;margin:18px 0 26px}.section-head{display:flex;gap:12px;align-items:end;justify-content:space-between;margin-bottom:12px}
+h2{font-size:1.45rem;letter-spacing:-.035em;margin:0}.section-head p{margin:0;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 14px;font-size:1.02rem}
+.field{display:grid;gap:5px;margin:12px 0}.field label{font-size:.85rem;color:var(--muted);font-weight:650}
+input{width:100%;padding:11px 12px;border:1px solid #cfd2c8;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+input:focus{outline:2px solid #79a88b;outline-offset:1px}
+.result{margin-top:14px;padding:14px;border-radius:12px;background:#edf3eb}
+.result small{display:block;color:var(--muted);font-size:.78rem}.big{font-size:clamp(1.45rem,4vw,2.1rem);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--green)}
+.metric{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}.metric span:first-child{color:var(--muted)}
+.good{color:var(--green);font-weight:750}.bad{color:var(--red);font-weight:750}.note{font-size:.84rem;color:var(--muted);margin:12px 0 0}
+.full{grid-column:1/-1}
+.pill{display:inline-block;background:#f4ead7;color:#80551e;border-radius:999px;padding:4px 9px;font-size:.75rem;font-weight:750}
+footer{border-top:1px solid var(--line);padding:20px max(20px,calc((100% - 1080px)/2));color:var(--muted);font-size:.82rem}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.section-head{display:block}.section-head p{margin-top:4px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">DeFi Station · Sows Calc</div>
+ <h1>Rendimento sem<br>autoengano.</h1>
+ <p>Compare metas de lucro em cripto com o rendimento de renda fixa. Faça as contas, teste cenários e lembre que retorno potencial não é retorno garantido.</p>
+</header>
+<main>
+<nav aria-label="Seções"><a href="#meta">Meta de lucro</a><a href="#comparador">Cripto × RDB</a><a href="#risco">Risco da operação</a></nav>
+
+<section id="meta">
+ <div class="section-head"><h2>01 · Quanto precisa subir?</h2><p>Descubra a valorização necessária para atingir uma meta em reais.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>Meta de lucro em cripto</h3>
+   <div class="field"><label for="capital">Capital aplicado (R$)</label><input id="capital" type="number" min="0" step="0.01" value="1000"></div>
+   <div class="field"><label for="target">Lucro desejado (R$)</label><input id="target" type="number" min="0" step="0.01" value="22"></div>
+   <div class="field"><label for="fees">Custos estimados totais (R$)</label><input id="fees" type="number" min="0" step="0.01" value="0"></div>
+   <div class="result"><small>Valorização necessária, já considerando os custos informados</small><div class="big" id="requiredPct">2,20%</div><small id="requiredDetail">R$ 22,00 de lucro + R$ 0,00 em custos.</small></div>
+  </article>
+  <article class="card">
+   <h3>Atalho: meta fixa de R$ 22</h3>
+   <div id="quickTable"></div>
+   <p class="note">Percentuais brutos. Taxas, spread e tributos podem aumentar a alta necessária.</p>
+  </article>
+ </div>
+</section>
+
+<section id="comparador">
+ <div class="section-head"><h2>02 · Cripto × rendimento do RDB</h2><p>Compare uma meta de operação com um rendimento diário de referência.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>Seu rendimento de referência</h3>
+   <div class="field"><label for="daily">Rendimento líquido observado por dia útil (R$)</label><input id="daily" type="number" min="0" step="0.01" value="5.88"></div>
+   <div class="field"><label for="multiple">Múltiplos do rendimento diário</label><input id="multiple" type="number" min="0" step="0.1" value="6"></div>
+   <div class="field"><label for="cryptoCapital">Capital da operação cripto (R$)</label><input id="cryptoCapital" type="number" min="0" step="0.01" value="1000"></div>
+   <div class="result"><small>Meta de lucro para superar o rendimento de referência</small><div class="big" id="multiTarget">R$ 35,28</div><div class="metric"><span>Alta necessária</span><strong id="multiPct">3,53%</strong></div></div>
+  </article>
+  <article class="card">
+   <h3>Simule dias de rendimento</h3>
+   <div class="field"><label for="days">Dias úteis considerados</label><input id="days" type="number" min="0" step="1" value="5"></div>
+   <div class="field"><label for="cryptoGain">Valorização hipotética da cripto (%)</label><input id="cryptoGain" type="number" step="0.01" value="3.5"></div>
+   <div class="result"><div class="metric"><span>RDB estimado no período</span><strong id="rdbPeriod">R$ 29,40</strong></div><div class="metric"><span>Lucro cripto hipotético</span><strong id="cryptoPeriod">R$ 35,00</strong></div><div class="metric"><span>Diferença cripto − RDB</span><strong id="difference">+ R$ 5,60</strong></div></div>
+   <p class="note">O campo diário é uma referência informada por você, não uma taxa contratual. A simulação não prevê o mercado nem calcula automaticamente CDI, IR ou IOF.</p>
+  </article>
+ </div>
+</section>
+
+<section id="risco">
+ <div class="section-head"><h2>03 · E se cair?</h2><p>Veja o tamanho do ganho e da perda no mesmo capital.</p></div>
+ <div class="grid">
+  <article class="card">
+   <h3>Cenário de alta e baixa</h3>
+   <div class="field"><label for="riskCapital">Capital exposto (R$)</label><input id="riskCapital" type="number" min="0" step="0.01" value="1000"></div>
+   <div class="field"><label for="up">Alta hipotética (%)</label><input id="up" type="number" step="0.01" value="3.5"></div>
+   <div class="field"><label for="down">Queda hipotética (%)</label><input id="down" type="number" step="0.01" value="2"></div>
+   <div class="result"><div class="metric"><span>Resultado na alta</span><strong class="good" id="upValue">+ R$ 35,00</strong></div><div class="metric"><span>Resultado na queda</span><strong class="bad" id="downValue">− R$ 20,00</strong></div><div class="metric"><span>Alta necessária para recuperar a queda</span><strong id="recovery">2,04%</strong></div></div>
+  </article>
+  <article class="card">
+   <h3>Antes de apertar comprar</h3>
+   <p><span class="pill">Checklist de realidade</span></p>
+   <div class="metric"><span>Tenho motivo para entrar além da alta recente?</span><strong>□</strong></div>
+   <div class="metric"><span>Considerei spread, taxas e impostos?</span><strong>□</strong></div>
+   <div class="metric"><span>Defini quanto aceito perder?</span><strong>□</strong></div>
+   <div class="metric"><span>Esse dinheiro pode ficar investido e cair?</span><strong>□</strong></div>
+   <p class="note">Não use reserva de emergência para perseguir uma meta diária. Uma alta hipotética não é uma promessa, e uma queda pode superar vários dias de rendimento conservador.</p>
+  </article>
+ </div>
+</section>
+</main>
+<footer>DeFi Station Sows Calc · Ferramenta educativa e offline. Os cálculos são estimativas matemáticas, não recomendação de investimento. Nenhum dado é enviado a servidores.</footer>
+<script>
+"use strict";
+// Formata valores no padrão brasileiro.
+const brl = value => new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number.isFinite(value)?value:0);
+const pct = value => (Number.isFinite(value)?value:0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
+const num = id => Math.max(0,Number(document.getElementById(id).value)||0);
+const set = (id,value) => { document.getElementById(id).textContent=value; };
+// Recalcula a valorização necessária para a meta líquida desejada.
+function updateTarget(){
+ const capital=num("capital"), target=num("target"), fees=num("fees");
+ const required=capital>0?(target+fees)/capital*100:0;
+ set("requiredPct",capital>0?pct(required):"Informe o capital");
+ set("requiredDetail",brl(target)+" de lucro + "+brl(fees)+" em custos.");
+ const rows=[500,1000,2000,3000,5000,6000].map(v=>'<div class="metric"><span>'+brl(v)+'</span><strong>'+pct(v>0?22/v*100:0)+'</strong></div>').join("");
+ document.getElementById("quickTable").innerHTML=rows;
+}
+// Compara a meta de múltiplos dias de RDB com o capital da operação.
+function updateCompare(){
+ const daily=num("daily"), multiple=num("multiple"), capital=num("cryptoCapital");
+ const target=daily*multiple;
+ set("multiTarget",brl(target));
+ set("multiPct",capital>0?pct(target/capital*100):"Capital zero");
+ const rdb=daily*num("days"), crypto=capital*(Number(document.getElementById("cryptoGain").value)||0)/100;
+ set("rdbPeriod",brl(rdb)); set("cryptoPeriod",brl(crypto));
+ const diff=crypto-rdb; set("difference",(diff>=0?"+ ":"− ")+brl(Math.abs(diff)));
+ document.getElementById("difference").className=diff>=0?"good":"bad";
+}
+// Mostra ganhos, perdas e a alta percentual necessária para recuperar uma queda.
+function updateRisk(){
+ const capital=num("riskCapital"), up=Number(document.getElementById("up").value)||0, down=Math.max(0,Number(document.getElementById("down").value)||0);
+ set("upValue",(up>=0?"+ ":"− ")+brl(Math.abs(capital*up/100)));
+ set("downValue","− "+brl(capital*down/100));
+ const remaining=1-down/100;
+ set("recovery",remaining>0?pct((1/remaining-1)*100):"Não recuperável");
+}
+document.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{updateTarget();updateCompare();updateRisk();}));
+updateTarget();updateCompare();updateRisk();
+</script>
+</body>
+</html>
