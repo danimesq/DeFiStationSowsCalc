@@ -37,3 +37,7 @@ Todos os cálculos são locais. Nenhum dado é transmitido ou armazenado em serv
 ## Licença
 
 Consulte a licença do repositório, se aplicável.
+
+## Diagnóstico e instalação no Android
+
+A página inclui um diagnóstico opcional: abra o endereço do app com `?pwa-debug=1` para verificar HTTPS, carregamento do manifesto, resposta e decodificação dos ícones PNG, escopo e Service Worker. O evento de instalação depende também das decisões e critérios do navegador; a ausência do evento não deve ser interpretada isoladamente como prova de erro.
