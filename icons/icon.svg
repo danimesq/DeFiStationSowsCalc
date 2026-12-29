@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#e9eee5"/>
+  <rect x="44" y="44" width="424" height="424" rx="92" fill="#fffefa" stroke="#246b4b" stroke-width="12"/>
+  <path d="M122 335h268" fill="none" stroke="#deded3" stroke-width="18" stroke-linecap="round"/>
+  <path d="M140 302l72-72 58 42 105-112" fill="none" stroke="#246b4b" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M324 160h51v51" fill="none" stroke="#246b4b" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="140" cy="302" r="14" fill="#a66c22"/><circle cx="212" cy="230" r="14" fill="#a66c22"/><circle cx="270" cy="272" r="14" fill="#a66c22"/>
+  <text x="256" y="408" text-anchor="middle" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="#20251f">SOWS CALC</text>
+</svg>
